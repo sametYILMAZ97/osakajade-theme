@@ -1,0 +1,7 @@
+id = "osaka-jade"
+name = "Osaka Jade"
+description = "A deep green dark theme based on Omarchy's Osaka Jade, with semantic bold and italic syntax highlighting."
+version = "0.1.0"
+schema_version = 1
+authors = ["Samet Yılmaz"]
+repository = "https://github.com/sametYILMAZ97/osakajade-theme"
