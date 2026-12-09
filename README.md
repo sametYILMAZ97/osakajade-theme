@@ -1,6 +1,6 @@
-# Osaka Jade for Zed
+# Osaka Jade for [Zed](https://zed.dev)
 
-Two dark Zed themes built on the [Osaka Jade](https://github.com/omacom/omarchy/tree/master/themes/osaka-jade) palette from Omarchy.
+Themes for the [Zed](https://zed.dev) editor built on the [Osaka Jade](https://github.com/omacom/omarchy/tree/master/themes/osaka-jade) palette from Omarchy.
 
 ## Variants
 
