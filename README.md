@@ -4,18 +4,16 @@ Two dark Zed themes built on the [Osaka Jade](https://github.com/omacom/omarchy/
 
 ## Variants
 
-Two palettes, each in three styles (6 themes in total):
+36 themes: 2 palettes × 2 appearances × 3 contrast levels × 3 styles. Names follow `Osaka Jade <palette> <appearance> <level> (<style>)`, for example **Osaka Jade Vivid Dark Medium (regular)**.
 
-| Palette | Description |
+| Option | Values |
 |---|---|
-| **Osaka Jade Vivid** | the original, vivid palette |
-| **Osaka Jade Pastel** | same background, with softer, pastel accents |
+| Palette | **Vivid** (original, saturated) · **Pastel** (softer accents) |
+| Appearance | `Dark` · `Light` (cream background with dark green text) |
+| Contrast | `Hard` (more contrast between surfaces and text) · `Medium` (default) · `Soft` |
+| Style | `regular` (panels a different shade from the editor) · `material` (flat, chrome matches the editor, darker borders) · `blur` (`material` with a transparent editor and translucent surfaces, for Zed's blurred window background) |
 
-| Style | Description |
-|---|---|
-| `regular` | panels and chrome are a slightly different shade from the editor |
-| `material` | flat: chrome matches the editor, with darker borders |
-| `blur` | `material` with a transparent editor and translucent surfaces, for Zed's blurred window background |
+The themes are split into one file per style: `themes/osaka-jade-regular.json`, `-material.json` and `-blur.json`.
 
 ## Syntax style
 
@@ -32,24 +30,26 @@ Dev extension: Zed → `zed: install dev extension` → pick this folder.
 Or copy only the theme:
 
 ```sh
-mkdir -p ~/.config/zed/themes && cp themes/osaka-jade.json ~/.config/zed/themes/
+mkdir -p ~/.config/zed/themes && cp themes/*.json ~/.config/zed/themes/
 ```
 
-Then select e.g. **Osaka Jade Vivid (regular)** via `theme selector: toggle`.
+Then select e.g. **Osaka Jade Vivid Dark Medium (regular)** via `theme selector: toggle`.
 
 ## Palette
 
-### Osaka Jade Vivid
+### Vivid
 
-![Osaka Jade Vivid palette](assets/palette-vivid.svg)
+![Osaka Jade Vivid dark](assets/palette-vivid-dark.svg)
+![Osaka Jade Vivid light](assets/palette-vivid-light.svg)
 
-### Osaka Jade Pastel
+### Pastel
 
-![Osaka Jade Pastel palette](assets/palette-pastel.svg)
+![Osaka Jade Pastel dark](assets/palette-pastel-dark.svg)
+![Osaka Jade Pastel light](assets/palette-pastel-light.svg)
 
 ## Development
 
-`src/base.json` is the source of truth for the two palettes. `generate.py` expands it into `themes/osaka-jade.json` and the palette previews in `assets/`. Do not edit the generated files directly.
+`src/base.json` is the source of truth for the two palettes. `generate.py` expands it into the files in `themes/` and the palette previews in `assets/`. Do not edit the generated files directly.
 
 ```sh
 python3 generate.py
