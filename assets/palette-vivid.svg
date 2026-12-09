@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="352" viewBox="0 0 720 352" font-family="ui-monospace, Menlo, Consolas, monospace">
+<rect width="720" height="352" rx="12" fill="#111c18"/>
+<rect x="24" y="24" width="72" height="56" rx="8" fill="#111c18" stroke="#23372B" stroke-width="1"/>
+<text x="60.0" y="98" text-anchor="middle" font-size="11" fill="#C1C497">background</text>
+<text x="60.0" y="114" text-anchor="middle" font-size="10" fill="#53685B">#111C18</text>
+<rect x="100" y="24" width="72" height="56" rx="8" fill="#C1C497" stroke="#23372B" stroke-width="1"/>
+<text x="136.0" y="98" text-anchor="middle" font-size="11" fill="#C1C497">foreground</text>
+<text x="136.0" y="114" text-anchor="middle" font-size="10" fill="#53685B">#C1C497</text>
+<rect x="176" y="24" width="72" height="56" rx="8" fill="#509475" stroke="#23372B" stroke-width="1"/>
+<text x="212.0" y="98" text-anchor="middle" font-size="11" fill="#C1C497">accent</text>
+<text x="212.0" y="114" text-anchor="middle" font-size="10" fill="#53685B">#509475</text>
+<rect x="252" y="24" width="72" height="56" rx="8" fill="#2DD5B7" stroke="#23372B" stroke-width="1"/>
+<text x="288.0" y="98" text-anchor="middle" font-size="11" fill="#C1C497">cyan</text>
+<text x="288.0" y="114" text-anchor="middle" font-size="10" fill="#53685B">#2DD5B7</text>
+<rect x="328" y="24" width="72" height="56" rx="8" fill="#63b07a" stroke="#23372B" stroke-width="1"/>
+<text x="364.0" y="98" text-anchor="middle" font-size="11" fill="#C1C497">green</text>
+<text x="364.0" y="114" text-anchor="middle" font-size="10" fill="#53685B">#63B07A</text>
+<rect x="404" y="24" width="72" height="56" rx="8" fill="#E5C736" stroke="#23372B" stroke-width="1"/>
+<text x="440.0" y="98" text-anchor="middle" font-size="11" fill="#C1C497">yellow</text>
+<text x="440.0" y="114" text-anchor="middle" font-size="10" fill="#53685B">#E5C736</text>
+<rect x="480" y="24" width="72" height="56" rx="8" fill="#E67D64" stroke="#23372B" stroke-width="1"/>
+<text x="516.0" y="98" text-anchor="middle" font-size="11" fill="#C1C497">orange</text>
+<text x="516.0" y="114" text-anchor="middle" font-size="10" fill="#53685B">#E67D64</text>
+<rect x="556" y="24" width="72" height="56" rx="8" fill="#FF5345" stroke="#23372B" stroke-width="1"/>
+<text x="592.0" y="98" text-anchor="middle" font-size="11" fill="#C1C497">red</text>
+<text x="592.0" y="114" text-anchor="middle" font-size="10" fill="#53685B">#FF5345</text>
+<rect x="632" y="24" width="72" height="56" rx="8" fill="#D2689C" stroke="#23372B" stroke-width="1"/>
+<text x="668.0" y="98" text-anchor="middle" font-size="11" fill="#C1C497">magenta</text>
+<text x="668.0" y="114" text-anchor="middle" font-size="10" fill="#53685B">#D2689C</text>
+<text x="24" y="168" font-size="15" xml:space="preserve"><tspan fill="#5f7a69" font-style="italic">// fetch a user by id</tspan></text>
+<text x="24" y="192" font-size="15" xml:space="preserve"><tspan fill="#2DD5B7" font-style="italic">async </tspan><tspan fill="#2DD5B7" font-style="italic">function </tspan><tspan fill="#8CD3CB" font-weight="700">loadUser</tspan><tspan fill="#7c9a88">(</tspan><tspan fill="#DEB266" font-style="italic">id</tspan><tspan fill="#7c9a88">: </tspan><tspan fill="#E5C736" font-style="italic">number</tspan><tspan fill="#7c9a88">) {</tspan></text>
+<text x="24" y="216" font-size="15" xml:space="preserve"><tspan fill="#2DD5B7" font-style="italic">  const </tspan><tspan fill="#C1C497">url</tspan><tspan fill="#E67D64"> = </tspan><tspan fill="#63b07a">&quot;/api/users/&quot;</tspan><tspan fill="#E67D64"> + </tspan><tspan fill="#DEB266" font-style="italic">id</tspan><tspan fill="#7c9a88">;</tspan></text>
+<text x="24" y="240" font-size="15" xml:space="preserve"><tspan fill="#2DD5B7" font-style="italic">  const </tspan><tspan fill="#C1C497">user</tspan><tspan fill="#E67D64"> = </tspan><tspan fill="#2DD5B7" font-style="italic">await </tspan><tspan fill="#75bbb3" font-style="italic">fetch</tspan><tspan fill="#7c9a88">(url);</tspan></text>
+<text x="24" y="264" font-size="15" xml:space="preserve"><tspan fill="#2DD5B7" font-style="italic">  return </tspan><tspan fill="#C1C497">user</tspan><tspan fill="#7c9a88">.</tspan><tspan fill="#ACD4CF">ok</tspan><tspan fill="#E67D64"> ? </tspan><tspan fill="#D2689C">200</tspan><tspan fill="#E67D64"> : </tspan><tspan fill="#D2689C" font-weight="700">null</tspan><tspan fill="#7c9a88">;</tspan></text>
+<text x="24" y="288" font-size="15" xml:space="preserve"><tspan fill="#7c9a88">}</tspan></text>
+<text x="24" y="312" font-size="15" xml:space="preserve"><tspan fill="#2DD5B7" font-style="italic">class </tspan><tspan fill="#D7C995" font-style="italic">Greeter </tspan><tspan fill="#2DD5B7" font-style="italic">extends </tspan><tspan fill="#D7C995" font-style="italic">Base</tspan><tspan fill="#7c9a88"> {}</tspan></text>
+</svg>

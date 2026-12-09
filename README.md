@@ -39,19 +39,17 @@ Then select e.g. **Osaka Jade Vivid (regular)** via `theme selector: toggle`.
 
 ## Palette
 
-| | Osaka Jade Vivid | Osaka Jade Pastel |
-|---|---|---|
-| bg | `#111c18` | `#111c18` |
-| fg | `#C1C497` | `#C9CBA9` |
-| accent | `#509475` | `#7FAE98` |
-| teal | `#2DD5B7` | `#8FD9C8` |
-| red | `#FF5345` | `#E8908A` |
-| yellow | `#E5C736` | `#E3D095` |
-| magenta | `#D2689C` | `#D69CBA` |
+### Osaka Jade Vivid
+
+![Osaka Jade Vivid palette](assets/palette-vivid.svg)
+
+### Osaka Jade Pastel
+
+![Osaka Jade Pastel palette](assets/palette-pastel.svg)
 
 ## Development
 
-`src/base.json` is the source of truth for the two palettes. `generate.py` expands it into `themes/osaka-jade.json`. Do not edit the generated file directly.
+`src/base.json` is the source of truth for the two palettes. `generate.py` expands it into `themes/osaka-jade.json` and the palette previews in `assets/`. Do not edit the generated files directly.
 
 ```sh
 python3 generate.py

@@ -3,10 +3,12 @@
 
 src/base.json holds the two palettes (Vivid, Pastel) in the "regular" style.
 Each one is expanded into three styles: regular, material and blur.
-Do not edit themes/osaka-jade.json directly; edit src/base.json and re-run.
+Also writes SVG palette previews to assets/ for the README.
+Do not edit generated files directly; edit src/base.json and re-run.
 """
 import copy
 import json
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -74,6 +76,76 @@ def blur(style):
     return s
 
 
+def swatches(style):
+    a = lambda n: style[f"terminal.ansi.{n}"]
+    return [
+        ("background", style["editor.background"]),
+        ("foreground", style["editor.foreground"]),
+        ("accent", style["border.focused"]),
+        ("cyan", a("cyan")),
+        ("green", a("bright_green")),
+        ("yellow", a("yellow")),
+        ("orange", style["syntax"]["operator"]["color"]),
+        ("red", a("red")),
+        ("magenta", a("magenta")),
+    ]
+
+
+# One token = (text, syntax key or None for plain text).
+SAMPLE = [
+    [("// fetch a user by id", "comment")],
+    [("async ", "keyword"), ("function ", "keyword"), ("loadUser", "function"),
+     ("(", "punctuation"), ("id", "variable.parameter"), (": ", "punctuation"),
+     ("number", "type.builtin"), (") {", "punctuation")],
+    [("  const ", "keyword"), ("url", "variable"), (" = ", "operator"),
+     ('"/api/users/"', "string"), (" + ", "operator"), ("id", "variable.parameter"),
+     (";", "punctuation")],
+    [("  const ", "keyword"), ("user", "variable"), (" = ", "operator"),
+     ("await ", "keyword"), ("fetch", "function.builtin"), ("(url);", "punctuation")],
+    [("  return ", "keyword"), ("user", "variable"), (".", "punctuation"),
+     ("ok", "property"), (" ? ", "operator"), ("200", "number"),
+     (" : ", "operator"), ("null", "boolean"), (";", "punctuation")],
+    [("}", "punctuation")],
+    [("class ", "keyword"), ("Greeter ", "type"), ("extends ", "keyword"),
+     ("Base", "type"), (" {}", "punctuation")],
+]
+
+
+def palette_svg(theme):
+    style = theme["style"]
+    syntax = style["syntax"]
+    bg, fg = style["editor.background"], style["editor.foreground"]
+    chips = swatches(style)
+    width, chip_w, pad = 720, 72, 24
+    code_top = 24 + 96 + 24
+    height = code_top + len(SAMPLE) * 24 + 40
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+           f'viewBox="0 0 {width} {height}" font-family="ui-monospace, Menlo, Consolas, monospace">',
+           f'<rect width="{width}" height="{height}" rx="12" fill="{bg}"/>']
+    for i, (label, color) in enumerate(chips):
+        x = pad + i * (chip_w + 4)
+        out.append(f'<rect x="{x}" y="{pad}" width="{chip_w}" height="56" rx="8" fill="{color}" '
+                   f'stroke="#23372B" stroke-width="1"/>')
+        out.append(f'<text x="{x + chip_w / 2}" y="{pad + 74}" text-anchor="middle" '
+                   f'font-size="11" fill="{fg}">{label}</text>')
+        out.append(f'<text x="{x + chip_w / 2}" y="{pad + 90}" text-anchor="middle" '
+                   f'font-size="10" fill="#53685B">{color.upper()}</text>')
+    for row, tokens in enumerate(SAMPLE):
+        y = code_top + 24 + row * 24
+        spans = []
+        for text, key in tokens:
+            tok = syntax.get(key, {}) if key else {}
+            attrs = f'fill="{tok.get("color", fg)}"'
+            if tok.get("font_style") == "italic":
+                attrs += ' font-style="italic"'
+            if tok.get("font_weight", 400) >= 600:
+                attrs += ' font-weight="700"'
+            spans.append(f'<tspan {attrs}>{escape(text)}</tspan>')
+        out.append(f'<text x="{pad}" y="{y}" font-size="15" xml:space="preserve">{"".join(spans)}</text>')
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 STYLES = {"regular": lambda s: s, "material": material, "blur": blur}
 
 
@@ -88,6 +160,11 @@ def main():
                 "appearance": theme["appearance"],
                 "style": build(theme["style"]),
             })
+    assets = ROOT / "assets"
+    assets.mkdir(exist_ok=True)
+    for theme in base["themes"]:
+        slug = theme["name"].lower().replace("osaka jade ", "palette-")
+        (assets / f"{slug}.svg").write_text(palette_svg(theme))
     target = ROOT / "themes" / "osaka-jade.json"
     target.parent.mkdir(exist_ok=True)
     target.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
